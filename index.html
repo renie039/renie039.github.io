@@ -7,10 +7,89 @@
   <meta name="description" content="Irene Liu’s personal website.">
   <link rel="icon" type="image/png" href="./favicon.png">
   <style>
+    :root {
+      color-scheme: light;
+      --background: #fff0f5;
+      --text: #33252e;
+      --card: #fffafd;
+      --border: #d8a9bf;
+      --shadow: #efd0df;
+      --link: #743b59;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #211923;
+      --text: #f9eaf2;
+      --card: #322636;
+      --border: #87677e;
+      --shadow: #47334a;
+      --link: #ffc2de;
+    }
+
+    :root[data-theme="blue"] {
+      --background: #edf5ff;
+      --text: #1a304c;
+      --card: #f8fbff;
+      --border: #9cb9de;
+      --shadow: #cbdff7;
+      --link: #254f8a;
+    }
+
+    :root[data-theme="green"] {
+      --background: #eff8ed;
+      --text: #233728;
+      --card: #fafdf7;
+      --border: #a4c2a0;
+      --shadow: #d3e8ce;
+      --link: #2e6137;
+    }
+
+    :root[data-theme="yellow"] {
+      --background: #fff8dd;
+      --text: #3c301a;
+      --card: #fffdf3;
+      --border: #c7ad6b;
+      --shadow: #f3e5aa;
+      --link: #73480d;
+    }
+
+    :root[data-theme="red"] {
+      --background: #ffeae7;
+      --text: #492426;
+      --card: #fff8f6;
+      --border: #d6a29c;
+      --shadow: #f1c9c4;
+      --link: #8b3037;
+    }
+
+    .theme-bar {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding: 1rem 1.5rem 0;
+      text-align: right;
+      font-size: .9rem;
+    }
+
+    .theme-bar select {
+      margin-inline-start: .4rem;
+      padding: .35rem .5rem;
+      border: 1px solid var(--link);
+      border-radius: .45rem;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .theme-bar select:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
     body {
       margin: 0;
-      background: #fff0f5;
-      color: #33252e;
+      background: var(--background);
+      color: var(--text);
       font: 1rem/1.6 system-ui, sans-serif;
     }
 
@@ -33,9 +112,9 @@
       margin: 2rem 0 0;
       padding: .65rem;
       box-sizing: border-box;
-      background: #fffafd;
-      border: 1px solid #d8a9bf;
-      box-shadow: .35rem .35rem 0 #efd0df;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: .35rem .35rem 0 var(--shadow);
     }
 
     .cupcake img {
@@ -52,7 +131,7 @@
     .about {
       margin-top: 3rem;
       padding-top: 1.5rem;
-      border-top: 1px solid #d8a9bf;
+      border-top: 1px solid var(--border);
     }
 
     .about h2 {
@@ -69,12 +148,12 @@
       align-items: center;
       gap: .5rem 1.5rem;
       padding-block: 1rem 1.5rem;
-      border-top: 1px solid #d8a9bf;
+      border-top: 1px solid var(--border);
       font-size: .9rem;
     }
 
     .site-footer a {
-      color: #743b59;
+      color: var(--link);
       text-underline-offset: .2em;
     }
 
@@ -92,6 +171,45 @@
   </style>
 </head>
 <body id="top">
+  <header class="theme-bar" hidden>
+    <label for="theme-picker">Mode</label>
+    <select id="theme-picker">
+      <option value="pink">Pink</option>
+      <option value="dark">Dark</option>
+      <option value="blue">Blue</option>
+      <option value="green">Green</option>
+      <option value="yellow">Yellow</option>
+      <option value="red">Red</option>
+    </select>
+  </header>
+  <script>
+    const themePicker = document.getElementById('theme-picker');
+    const storageKey = 'irene-site-theme';
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(storageKey);
+      if (Array.from(themePicker.options).some(option => option.value === savedTheme)) {
+        themePicker.value = savedTheme;
+      }
+    } catch {
+      // The picker still works if the browser blocks storage.
+    }
+
+    applyTheme(themePicker.value);
+    themePicker.addEventListener('change', () => {
+      applyTheme(themePicker.value);
+      try {
+        localStorage.setItem(storageKey, themePicker.value);
+      } catch {
+        // The selected theme stays active for this visit.
+      }
+    });
+    themePicker.closest('header').hidden = false;
+  </script>
   <main>
     <h1>Irene Liu</h1>
     <p>things are often chopped and cooked before they're served and ate</p>
